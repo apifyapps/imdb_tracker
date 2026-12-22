@@ -1,28 +1,15 @@
-%html
+!!! 5
+%html{lang: 'en'}
   %head
+    %meta{charset: 'utf-8'}
+    %meta{name: 'viewport', content: 'width=device-width, initial-scale=1'}
     %title= 'IMDB Movie Tracker'
-    %script{type: 'text/javascript', src: '/javascripts/jquery.min.js'}
-    %script{type: 'text/javascript', src: '/javascripts/bootstrap.min.js'}
-    %script{type: 'text/javascript', src: '/javascripts/handlebars-1.0.0.beta.6.js'}
-    %script{type: 'text/javascript', src: '/javascripts/stash.min.js'}
-    %script{type: 'text/javascript', src: '/javascripts/underscore-min.js'}
-    %script{type: 'text/javascript', src: '/javascripts/app.js'}
-    %link{rel: 'stylesheet', type: "text/css", href: '/stylesheets/styles.css'}
-    %link{rel: 'stylesheet', type: "text/css", href: '/stylesheets/bootstrap.min.css'}
-    %link{rel: 'stylesheet', type: "text/css", href: '/stylesheets/bootstrap-responsive.min.css'}
-  %body.app-content
+    %link{rel: 'stylesheet', type: 'text/css', href: '/vendor/bootstrap/bootstrap.min.css'}
+    %link{rel: 'stylesheet', type: 'text/css', href: '/stylesheets/styles.css'}
+    %script{type: 'text/javascript', src: '/vendor/jquery/jquery.min.js'}
+    %script{type: 'module', src: '/javascripts/app.js'}
+  %body.app-content{data: {movies_url: settings.movies_url, mock_url: settings.mock_movies_url}}
     .container-fluid
-      .span8
-        = yield
-    %script{id: "movies-template", type: "text/x-handlebars-template"}
-      {{#each movies}}
-      %tr
-        %td.span1
-          %input{type: 'checkbox', value: "{{this.title}}", class: 'movie-check'}
-        %td.span1
-          {{this.rank}}
-        %td.span5
-          {{this.title}}
-        %td.span1
-          {{this.rating}}
-      {{/each}}
+      .row
+        .col-md-8
+          != yield
