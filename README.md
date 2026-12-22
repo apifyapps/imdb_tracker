@@ -27,12 +27,10 @@ The page loads the movies in the browser, by JSONP, from the APIfy resource
 `http://apify.heroku.com/api/imdb_top250_movies.json`. APIfy ran on Heroku's free
 plan, which ended in November 2022, so that source is most likely offline.
 
-- When the live source doesn't answer within 8 seconds, the page shows a notice
-  and falls back to sample data served by the app at
-  `/mock/api/imdb_top250_movies.json` (from `data/mock/`, see its README).
-- `MOVIES_API=mock bundle exec rackup` uses the sample data only.
-- `MOVIES_API_URL=<url> bundle exec rackup` points the page at another
-  APIfy-compatible endpoint (a JSONP list of `{rank, title, rating}` records).
+- `MOVIES_API=mock bundle exec rackup` makes the page load sample data that
+  the app serves at `/mock/api/imdb_top250_movies.json` (from `data/mock/`, see
+  its README), so the tracker can be tried without the live source. Without it,
+  the page uses the live source as before.
 - `npm run check-sources` checks whether the APIfy resource and the IMDb chart
   page it scraped still work.
 

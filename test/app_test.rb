@@ -23,7 +23,7 @@ class IMDBTest < Minitest::Test
     assert_includes body, 'src="/javascripts/app.js"'
     assert_includes body, 'href="/vendor/bootstrap/bootstrap.min.css"'
     assert_includes body, %(data-movies-url="#{IMDB::LIVE_MOVIES_URL}")
-    assert_includes body, %(data-mock-url="#{IMDB::MOCK_MOVIES_URL}")
+    refute_includes body, IMDB::MOCK_MOVIES_URL, 'sample data is only used with MOVIES_API=mock'
   end
 
   def test_styles_are_compiled_from_scss
